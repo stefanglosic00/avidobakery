@@ -1,0 +1,239 @@
+.contact {
+  background-color: white;
+}
+
+.contact-intro {
+  text-align: center;
+  font-size: 1.2rem;
+  margin-bottom: 3rem;
+  color: var(--text-color);
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  font-family: 'Playfair Display', serif;
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+
+.contact-info {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.contact-form {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.map-container {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.contact-info h3, .contact-form h3, .map-container h3 {
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  font-family: 'Playfair Display', serif;
+}
+
+.info-item {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.social-media {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: white;
+  background: var(--primary-color);
+  border: none;
+}
+
+.social-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.social-btn.facebook {
+  background: var(--primary-color);
+}
+
+.social-btn.instagram {
+  background: var(--primary-color);
+}
+
+.social-btn.tiktok {
+  background: var(--primary-color);
+}
+
+.social-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  background: var(--accent-color);
+}
+
+
+.info-item h4 {
+  color: var(--accent-color);
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  font-family: 'Playfair Display', serif;
+}
+
+.info-item p {
+  color: var(--text-color);
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+}
+
+.info-item a {
+  color: brown;
+  text-decoration: none;
+}
+
+.info-item a:hover {
+  text-decoration: underline;
+}
+
+.map-container {
+  margin-top: 2rem;
+}
+
+.map-container iframe {
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-color);
+  font-weight: 600;
+  font-family: 'Playfair Display', serif;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(178, 118, 71, 0.15);
+  background: #fff;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 140px;
+  padding: 1rem 1.2rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(210, 180, 140, 0.2);
+}
+
+@media (max-width: 768px) {
+  .contact {
+    padding-top: 6rem;
+  }
+
+  .contact-content {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 0.5rem;
+  }
+
+
+  .contact-form {
+    margin-top: 3rem;
+  }
+
+  .contact-form {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .contact-info {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .map-container {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .map-container iframe {
+    height: 250px;
+  }
+
+  /* 2x2 grid layout for contact info on mobile */
+  .contact-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1rem;
+  }
+
+  /* Title spans full width */
+  .contact-info h3 {
+    grid-column: 1 / -1;
+    margin-bottom: 1rem;
+  }
+
+  /* Phone and email in same column on mobile */
+  .info-item:nth-child(1),
+  .info-item:nth-child(2) {
+    grid-column: 1;
+  }
+
+  /* Phone first */
+  .info-item:nth-child(1) {
+    grid-row: 1;
+  }
+
+  /* Email second, in same column */
+  .info-item:nth-child(2) {
+    grid-row: 2;
+  }
+}

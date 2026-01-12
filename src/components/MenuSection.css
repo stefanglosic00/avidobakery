@@ -1,0 +1,162 @@
+.menu {
+  background-color: white;
+}
+
+.menu-intro {
+  text-align: center;
+  font-size: 1.2rem;
+  margin-bottom: 3rem;
+  color: var(--text-color);
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  font-family: 'Playfair Display', serif;
+}
+
+.menu-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--secondary-color);
+  border: 1px solid rgba(178, 118, 71, 0.2);
+  border-radius: 15px;
+  padding: 2rem;
+}
+
+.menu-category:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: -1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 80%;
+  background: rgba(178, 118, 71, 0.3);
+}
+
+@media (max-width: 768px) {
+  .menu-category:not(:last-child)::after {
+    display: none;
+  }
+}
+
+.menu-category {
+  flex: 1;
+  min-width: 350px;
+  max-width: 500px;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.menu-category h3 {
+  color: var(--primary-color);
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  position: relative;
+  font-family: 'Playfair Display', serif;
+}
+
+.menu-category h3::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--accent-color);
+  margin: 10px auto;
+}
+
+.menu-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--secondary-color);
+}
+
+.menu-item {
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(178, 118, 71, 0.1);
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.item-name {
+  font-size: 1.2rem;
+  color: var(--primary-color);
+  font-weight: 600;
+  font-family: 'Playfair Display', serif;
+}
+
+.item-price {
+  font-size: 1.2rem;
+  color: var(--primary-color);
+  font-weight: 600;
+  font-family: 'Playfair Display', serif;
+}
+
+.item-ingredients {
+  font-size: 1rem;
+  color: var(--text-color);
+  line-height: 1.4;
+  margin-bottom: 0.3rem;
+  font-family: 'Playfair Display', serif;
+}
+
+.item-allergens {
+  font-size: 0.9rem;
+  color: #8B0000;
+  font-style: italic;
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+}
+
+@media (max-width: 768px) {
+  .menu-intro {
+    text-align: justify;
+  }
+
+  .menu-container {
+    flex-direction: column;
+  }
+
+  .menu-category {
+    max-width: 100%;
+    min-width: 100%;
+  }
+
+  .menu-category h3 {
+    font-size: 1.6rem;
+  }
+
+  .item-name, .item-price {
+    font-size: 1rem;
+  }
+
+  .item-ingredients {
+    font-size: 0.85rem;
+  }
+}
+
+.menu {
+  scroll-margin-top: 80px;
+}
+
+@media (max-width: 768px) {
+  .menu {
+    padding-top: 80px;
+    margin-top: -40px;
+  }
+}

@@ -1,0 +1,8 @@
+.despre-noi-page {
+}
+
+@media (max-width: 768px) {
+  .despre-noi-page {
+    padding-top: 4rem;
+  }
+}

@@ -1,0 +1,95 @@
+.introduction {
+  background-color: var(--secondary-color);
+  padding: 4rem 2rem 0 2rem;
+  position: relative;
+  overflow: hidden;
+  margin-top: 2rem;
+}
+
+.introduction::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+}
+
+.intro-content {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+
+.intro-text {
+  flex: 1;
+}
+
+.intro-text p {
+  margin-bottom: 1.5rem;
+  color: var(--text-color);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  font-family: 'Playfair Display', serif;
+  text-align: justify;
+}
+
+.intro-image {
+  flex: 1;
+}
+
+.intro-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  transition: transform 0.4s ease;
+  border: 1px solid rgba(178, 118, 71, 0.2);
+}
+
+.intro-image img:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 768px) {
+  .intro-content {
+    flex-direction: column;
+  }
+
+  .intro-text p {
+    font-size: 1rem;
+  }
+}
+
+.introduction {
+  scroll-margin-top: 80px;
+}
+
+@media (max-width: 768px) {
+  .introduction {
+    padding-top: 80px;
+    margin-top: -40px;
+  }
+}
+
+/* Desktop animations override */
+@media (min-width: 769px) {
+  .fade-in-left {
+    transform: translateX(30px);
+  }
+
+  .animate .fade-in-left {
+    transform: translateX(0);
+  }
+
+  .fade-in-right {
+    transform: translateX(-30px);
+  }
+
+  .animate .fade-in-right {
+    transform: translateX(0);
+  }
+}

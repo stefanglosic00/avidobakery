@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import './GallerySection.css';
 
 const GallerySection = () => {
@@ -25,13 +25,13 @@ const GallerySection = () => {
     setSelectedIndex(null);
   };
 
-  const nextImage = () => {
+  const nextImage = useCallback(() => {
     setSelectedIndex((prev) => (prev + 1) % galleryImages.length);
-  };
+  }, [galleryImages.length]);
 
-  const prevImage = () => {
+  const prevImage = useCallback(() => {
     setSelectedIndex((prev) => (prev - 1 + galleryImages.length) % galleryImages.length);
-  };
+  }, [galleryImages.length]);
 
   const handleTouchStart = (e) => {
     setTouchEnd(0);
@@ -55,7 +55,6 @@ const GallerySection = () => {
     }
   };
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (selectedIndex !== null) {
@@ -80,7 +79,7 @@ const GallerySection = () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'unset';
     };
-  }, [selectedIndex]);
+  }, [selectedIndex, nextImage, prevImage]);
 
   return (
     <section id="galerie" className="gallery">
